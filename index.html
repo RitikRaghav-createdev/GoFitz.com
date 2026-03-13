@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoFitz Dance & Fitness Academy – Sector 52, Gurugram</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --lime: #c8f53a;
+    --dark: #111208;
+    --grey: #1c1c14;
+    --muted: #6b6b55;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #d4ff44; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,245,58,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.06em;
+    color: var(--lime);
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--lime); }
+  .nav-cta {
+    background: var(--lime);
+    color: var(--black) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.1em;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: #d4ff44; transform: translateY(-1px); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(100px, 18vw, 260px);
+    color: rgba(200,245,58,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 3rem 5rem 3rem;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--lime); margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1.5px;
+    background: var(--lime);
+  }
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.8rem;
+  }
+  .hero-h1 span { color: var(--lime); }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(245,240,232,0.55);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--lime);
+    color: var(--black);
+    padding: 1rem 2rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #d4ff44; transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid rgba(245,240,232,0.2);
+    color: var(--white);
+    padding: 1rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(245,240,232,0.08);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    color: var(--lime);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.4);
+    margin-top: 0.2rem;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-visual {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a1f08 0%, #0f1206 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 5rem 2rem;
+  }
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(200,245,58,0.12) 0%, transparent 65%);
+  }
+  .floating-badge {
+    background: var(--grey);
+    border: 1px solid rgba(200,245,58,0.15);
+    border-radius: 12px;
+    padding: 1.2rem 1.8rem;
+    width: 280px;
+    position: relative;
+    z-index: 2;
+    animation: float 4s ease-in-out infinite;
+  }
+  .floating-badge:nth-child(2) { animation-delay: -1.3s; }
+  .floating-badge:nth-child(3) { animation-delay: -2.6s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .badge-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .badge-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .badge-sub { font-size: 0.78rem; color: rgba(245,240,232,0.45); }
+  .badge-accent { color: var(--lime); font-weight: 700; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--lime);
+    color: var(--black);
+    overflow: hidden;
+    padding: 0.9rem 0;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+  }
+  .ticker-inner span { margin: 0 2rem; opacity: 0.4; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* SECTION BASE */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1.5px;
+    background: var(--lime);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.2rem;
+  }
+  .section-title span { color: var(--lime); }
+
+  /* CLASSES */
+  #classes { background: var(--dark); }
+  .classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    margin-top: 3rem;
+    border: 1.5px solid rgba(200,245,58,0.06);
+  }
+  .class-card {
+    background: var(--grey);
+    padding: 2.2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .class-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--lime);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .class-card:hover { background: #1a1f08; }
+  .class-card:hover::after { transform: scaleX(1); }
+  .class-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .class-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+  .class-desc { font-size: 0.83rem; color: rgba(245,240,232,0.45); line-height: 1.65; }
+
+  /* TRAINERS */
+  #trainers { background: var(--black); }
+  .trainers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .trainer-card {
+    background: var(--grey);
+    border: 1px solid rgba(200,245,58,0.07);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .trainer-card:hover { transform: translateY(-6px); border-color: rgba(200,245,58,0.25); }
+  .trainer-img-area {
+    height: 200px;
+    background: linear-gradient(135deg, #1a1f08, #0d1004);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .trainer-img-area::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(200,245,58,0.1) 0%, transparent 70%);
+  }
+  .trainer-info { padding: 1.8rem; }
+  .trainer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.25rem;
+  }
+  .trainer-role {
+    color: var(--lime);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .trainer-bio { font-size: 0.83rem; color: rgba(245,240,232,0.45); line-height: 1.65; }
+
+  /* REVIEWS */
+  #reviews { background: var(--dark); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--grey);
+    padding: 2rem;
+    border-radius: 4px;
+    border-left: 3px solid var(--lime);
+    transition: transform 0.25s;
+  }
+  .review-card:hover { transform: translateY(-4px); }
+  .review-stars { color: var(--lime); font-size: 1rem; margin-bottom: 0.9rem; letter-spacing: 0.1em; }
+  .review-text { font-size: 0.85rem; color: rgba(245,240,232,0.6); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+  .review-author { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* TIMINGS */
+  #timings { background: var(--black); }
+  .timings-box {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .timing-item {
+    background: var(--grey);
+    padding: 1.6rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 2px;
+    border: 1px solid rgba(200,245,58,0.05);
+    transition: border-color 0.2s;
+  }
+  .timing-item:hover { border-color: rgba(200,245,58,0.2); }
+  .timing-day { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); }
+  .timing-hours { color: var(--lime); font-weight: 600; font-size: 0.9rem; }
+
+  /* CTA */
+  #contact {
+    background: var(--lime);
+    color: var(--black);
+    text-align: center;
+    padding: 6rem 3rem;
+  }
+  #contact .section-label { color: rgba(10,10,10,0.5); justify-content: center; }
+  #contact .section-label::before { background: rgba(10,10,10,0.4); }
+  #contact .section-title { color: var(--black); }
+  .contact-sub { font-size: 1.05rem; color: rgba(10,10,10,0.6); max-width: 480px; margin: 0 auto 2.5rem; }
+  .contact-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-dark {
+    background: var(--black);
+    color: var(--lime);
+    padding: 1.1rem 2.2rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-dark:hover { background: #111; transform: translateY(-2px); }
+  .contact-address {
+    margin-top: 2rem;
+    font-size: 0.82rem;
+    color: rgba(10,10,10,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(200,245,58,0.06);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--lime);
+    letter-spacing: 0.06em;
+  }
+  .footer-copy { font-size: 0.75rem; color: rgba(245,240,232,0.25); }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .timings-box { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GoFitz</div>
+  <ul class="nav-links">
+    <li><a href="#classes" onclick="event.preventDefault(); document.getElementById('classes').scrollIntoView({behavior:'smooth'})">Classes</a></li>
+    <li><a href="#trainers" onclick="event.preventDefault(); document.getElementById('trainers').scrollIntoView({behavior:'smooth'})">Trainers</a></li>
+    <li><a href="#reviews" onclick="event.preventDefault(); document.getElementById('reviews').scrollIntoView({behavior:'smooth'})">Reviews</a></li>
+    <li><a href="#timings" onclick="event.preventDefault(); document.getElementById('timings').scrollIntoView({behavior:'smooth'})">Timings</a></li>
+    <li><a href="#about" onclick="event.preventDefault(); document.getElementById('about').scrollIntoView({behavior:'smooth'})">About Us</a></li>
+    <li><a href="#contact" onclick="event.preventDefault(); document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+    <li><a href="https://wa.me/916264246995" target="_blank" class="nav-cta">Join Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">GOFITZ</div>
+  <div class="hero-left">
+    <div class="hero-tag">Sector 52, Gurugram</div>
+    <h1 class="hero-h1">Dance.<br><span>Train.</span><br>Transform.</h1>
+    <p class="hero-sub">Zumba, Dance Fitness, Yoga, Aerobics, Functional Training & Strength — all under one roof. Certified trainers. Real results.</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/916264246995" target="_blank" class="btn-primary">Start Free Trial</a>
+      <a href="#classes" class="btn-ghost" onclick="event.preventDefault(); document.getElementById('classes').scrollIntoView({behavior:'smooth'})">View Classes</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">233+</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">7</div>
+        <div class="stat-label">Programs</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="floating-badge">
+        <div class="badge-icon">🕺</div>
+        <div class="badge-title">Dance Fitness</div>
+        <div class="badge-sub">Zumba • Aerobics • Hip-Hop</div>
+      </div>
+      <div class="floating-badge">
+        <div class="badge-icon">🏋️</div>
+        <div class="badge-title">Strength & Functional</div>
+        <div class="badge-sub"><span class="badge-accent">Lost 10kg in 3 months</span> — Member Review</div>
+      </div>
+      <div class="floating-badge">
+        <div class="badge-icon">🧘</div>
+        <div class="badge-title">Yoga & Flexibility</div>
+        <div class="badge-sub">Beginner to Advanced batches</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    ZUMBA <span>•</span> DANCE FITNESS <span>•</span> YOGA <span>•</span> AEROBICS <span>•</span> FUNCTIONAL TRAINING <span>•</span> WEIGHT LOSS <span>•</span> STRENGTH TRAINING <span>•</span>
+    ZUMBA <span>•</span> DANCE FITNESS <span>•</span> YOGA <span>•</span> AEROBICS <span>•</span> FUNCTIONAL TRAINING <span>•</span> WEIGHT LOSS <span>•</span> STRENGTH TRAINING <span>•</span>
+  </div>
+</div>
+
+<!-- CLASSES -->
+<section id="classes">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Our <span>Classes</span></h2>
+  <div class="classes-grid reveal">
+    <div class="class-card">
+      <div class="class-icon">💃</div>
+      <div class="class-name">Zumba</div>
+      <div class="class-desc">High-energy dance workout set to Latin and international music. Burns calories without feeling like exercise.</div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🎵</div>
+      <div class="class-name">Dance Fitness</div>
+      <div class="class-desc">Choreography-based cardio that improves coordination, stamina, and mood — all in one session.</div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🧘</div>
+      <div class="class-name">Yoga</div>
+      <div class="class-desc">Build flexibility, reduce stress, and improve focus. Suitable for all levels from beginner to advanced.</div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🏃</div>
+      <div class="class-name">Aerobics</div>
+      <div class="class-desc">Structured group cardio sessions designed to boost heart health and endurance over time.</div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">⚡</div>
+      <div class="class-name">Functional Training</div>
+      <div class="class-desc">Real-world movement patterns that build strength, balance, and injury resistance for everyday life.</div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🔥</div>
+      <div class="class-name">Weight Loss Program</div>
+      <div class="class-desc">Structured plans combining cardio, strength, and nutrition guidance. Members have lost up to 10kg in 3 months.</div>
+    </div>
+    <div class="class-card">
+      <div class="class-icon">🏋️</div>
+      <div class="class-name">Strength Training</div>
+      <div class="class-desc">Progressive overload training with certified coaches. Build muscle, improve posture, and gain confidence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section id="trainers">
+  <div class="section-label">The Coaches</div>
+  <h2 class="section-title">Meet Your <span>Trainers</span></h2>
+  <div class="trainers-grid reveal">
+    <div class="trainer-card">
+      <div class="trainer-img-area">🧑‍🏫</div>
+      <div class="trainer-info">
+        <div class="trainer-name">Akash Sir</div>
+        <div class="trainer-role">Head Trainer – Dance & Fitness</div>
+        <div class="trainer-bio">Certified, passionate, and results-driven. Akash brings energy to every session and understands each member's individual goals. Known for making workouts both effective and genuinely fun.</div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <div class="trainer-img-area">🧑‍🏫</div>
+      <div class="trainer-info">
+        <div class="trainer-name">Manish Sir</div>
+        <div class="trainer-role">Fitness Coach – Strength & Functional</div>
+        <div class="trainer-bio">Manish gives personal attention to every member from day one. No one is left to figure things out alone — you're coached from rep one to the very last set.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-label">What Members Say</div>
+  <h2 class="section-title"><span>4.9 Stars</span> · 233 Reviews</h2>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"I personally lost around 10 kgs in 3 months. The instructors give personal attention to every member — you're guided throughout, not just left to work out on your own."</div>
+      <div class="review-author">— Verified Google Member</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Akash Sir keeps us constantly motivated and makes every session energetic and enjoyable! The flexible timings mean I can always find a batch that suits my schedule."</div>
+      <div class="review-author">— Verified Google Member</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"One of the best fitness and dance studios I've experienced. Certified, professional trainers in a clean, energetic, and very positive environment."</div>
+      <div class="review-author">— Verified Google Member</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMINGS -->
+<section id="timings">
+  <div class="section-label">Schedule</div>
+  <h2 class="section-title">Open <span>7 Days</span></h2>
+  <div class="timings-box reveal">
+    <div class="timing-item">
+      <div class="timing-day">Monday – Friday</div>
+      <div class="timing-hours">6:30 AM – 10:30 PM</div>
+    </div>
+    <div class="timing-item">
+      <div class="timing-day">Saturday</div>
+      <div class="timing-hours">6:30 AM – 10:30 PM</div>
+    </div>
+    <div class="timing-item">
+      <div class="timing-day">Sunday</div>
+      <div class="timing-hours">6:30 AM – 10:30 PM</div>
+    </div>
+    <div class="timing-item">
+      <div class="timing-day">All Batches</div>
+      <div class="timing-hours">Flexible Scheduling</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" style="background: var(--black);">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">About <span>GoFitz</span></h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:2.5rem;" class="reveal">
+    <div>
+      <p style="color:rgba(245,240,232,0.6); font-size:1rem; line-height:1.85; margin-bottom:1.2rem;">
+        GoFitz Dance & Fitness Academy was built on one idea — fitness should be fun, accessible, and results-driven. Located in the heart of Sector 52, Gurugram, we've helped hundreds of members lose weight, build strength, and fall in love with movement.
+      </p>
+      <p style="color:rgba(245,240,232,0.6); font-size:1rem; line-height:1.85; margin-bottom:1.2rem;">
+        We offer 7 programs under one roof — from high-energy Zumba and Dance Fitness to focused Strength Training and Yoga. Whether you're a complete beginner or a seasoned athlete, we have a batch for you.
+      </p>
+      <p style="color:rgba(245,240,232,0.6); font-size:1rem; line-height:1.85;">
+        What makes us different? Our trainers don't just stand and watch. They coach you, push you, and stay with you every single rep.
+      </p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1.2rem;">
+      <div style="background:var(--grey); border:1px solid rgba(200,245,58,0.08); border-radius:4px; padding:1.5rem 1.8rem; display:flex; gap:1.2rem; align-items:center;">
+        <div style="font-size:2rem;">🏆</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.04em;">4.9 Star Rated</div>
+          <div style="font-size:0.8rem; color:rgba(245,240,232,0.4);">233+ verified Google reviews</div>
+        </div>
+      </div>
+      <div style="background:var(--grey); border:1px solid rgba(200,245,58,0.08); border-radius:4px; padding:1.5rem 1.8rem; display:flex; gap:1.2rem; align-items:center;">
+        <div style="font-size:2rem;">📍</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.04em;">Ardee City, Sector 52</div>
+          <div style="font-size:0.8rem; color:rgba(245,240,232,0.4);">Near Gate No. 3, Block D, Gurugram</div>
+        </div>
+      </div>
+      <div style="background:var(--grey); border:1px solid rgba(200,245,58,0.08); border-radius:4px; padding:1.5rem 1.8rem; display:flex; gap:1.2rem; align-items:center;">
+        <div style="font-size:2rem;">⏰</div>
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:0.04em;">Open 7 Days a Week</div>
+          <div style="font-size:0.8rem; color:rgba(245,240,232,0.4);">6:30 AM – 10:30 PM, flexible batches</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" style="background:var(--dark);">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Contact <span>Us</span></h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:2.5rem;" class="reveal">
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <input type="text" placeholder="Your Name" style="background:var(--grey); border:1px solid rgba(200,245,58,0.1); border-radius:2px; padding:1rem 1.2rem; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(200,245,58,0.4)'" onblur="this.style.borderColor='rgba(200,245,58,0.1)'" />
+      <input type="tel" placeholder="Phone Number" style="background:var(--grey); border:1px solid rgba(200,245,58,0.1); border-radius:2px; padding:1rem 1.2rem; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(200,245,58,0.4)'" onblur="this.style.borderColor='rgba(200,245,58,0.1)'" />
+      <select style="background:var(--grey); border:1px solid rgba(200,245,58,0.1); border-radius:2px; padding:1rem 1.2rem; color:rgba(245,240,232,0.6); font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none;">
+        <option value="">Select a Program</option>
+        <option>Zumba</option>
+        <option>Dance Fitness</option>
+        <option>Yoga</option>
+        <option>Aerobics</option>
+        <option>Functional Training</option>
+        <option>Weight Loss Program</option>
+        <option>Strength Training</option>
+      </select>
+      <textarea placeholder="Any message or questions?" rows="4" style="background:var(--grey); border:1px solid rgba(200,245,58,0.1); border-radius:2px; padding:1rem 1.2rem; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; resize:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='rgba(200,245,58,0.4)'" onblur="this.style.borderColor='rgba(200,245,58,0.1)'"></textarea>
+      <a href="https://wa.me/916264246995" target="_blank" class="btn-primary" style="text-align:center;">Send via WhatsApp →</a>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1.5rem; justify-content:center;">
+      <div>
+        <div style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--lime); margin-bottom:0.4rem;">Phone</div>
+        <a href="tel:+916264246995" style="color:var(--white); text-decoration:none; font-size:1.1rem; font-weight:600;">+91 62642 46995</a>
+      </div>
+      <div>
+        <div style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--lime); margin-bottom:0.4rem;">Address</div>
+        <div style="color:rgba(245,240,232,0.6); line-height:1.7;">C10/1, near Gate No. 3,<br>Block D, Ardee City,<br>Sector 52, Gurugram 122003</div>
+      </div>
+      <div>
+        <div style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--lime); margin-bottom:0.4rem;">Hours</div>
+        <div style="color:rgba(245,240,232,0.6);">Mon – Sun: 6:30 AM – 10:30 PM</div>
+      </div>
+      <a href="https://maps.app.goo.gl/MYhqcTJ1MXbHft4F9" target="_blank" class="btn-ghost" style="text-align:center; display:block;">📍 View on Google Maps</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GoFitz</div>
+  <div class="footer-copy">© 2025 GoFitz Dance & Fitness Academy · Sector 52, Gurugram</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
